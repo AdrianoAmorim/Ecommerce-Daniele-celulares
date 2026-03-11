@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { User as UserIcon, MapPin, Phone, Mail, Save, CheckCircle, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { states, citiesByState } from '../data/locations';
 
 export function Profile() {
   const { user, updateProfile } = useAuth();
@@ -14,7 +15,7 @@ export function Profile() {
     complement: '',
     neighborhood: '',
     city: '',
-    state: '',
+    state: 'SP',
     zipCode: '',
   };
 
@@ -37,7 +38,7 @@ export function Profile() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -201,28 +202,31 @@ export function Profile() {
                       className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 transition-all font-medium"
                     />
                   </div>
-                  <div className="md:col-span-3 space-y-2">
-                    <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Cidade</label>
-                    <input
-                      type="text"
-                      name="city"
-                      value={formData.address.city}
-                      onChange={handleAddressChange}
-                      disabled={!isEditing}
-                      className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 transition-all font-medium"
-                    />
-                  </div>
-                  <div className="md:col-span-1 space-y-2">
-                    <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">UF</label>
-                    <input
-                      type="text"
+                  <div className="md:col-span-2 space-y-2">
+                    <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Estado</label>
+                    <select
                       name="state"
                       value={formData.address.state}
                       onChange={handleAddressChange}
                       disabled={!isEditing}
-                      className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 transition-all font-medium text-center"
-                      maxLength={2}
-                    />
+                      className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 transition-all font-medium"
+                    >
+                      <option value="">Selecione o Estado</option>
+                      {states.map(s => <option key={s.uf} value={s.uf}>{s.name}</option>)}
+                    </select>
+                  </div>
+                  <div className="md:col-span-2 space-y-2">
+                    <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Cidade</label>
+                    <select
+                      name="city"
+                      value={formData.address.city}
+                      onChange={handleAddressChange}
+                      disabled={!isEditing || !formData.address.state}
+                      className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 transition-all font-medium"
+                    >
+                      <option value="">Selecione a Cidade</option>
+                      {(citiesByState[formData.address.state] || []).map(city => <option key={city} value={city}>{city}</option>)}
+                    </select>
                   </div>
                 </div>
               </div>

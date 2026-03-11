@@ -8,6 +8,7 @@ import { Checkout } from '../pages/Checkout';
 import { Login } from '../pages/Login';
 import { Register } from '../pages/Register';
 import { Profile } from '../pages/Profile';
+import { TradeInSummary } from '../pages/TradeInSummary';
 import { RouteGuard } from './RouteGuard';
 
 const router = createBrowserRouter([
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
       { path: 'cart', element: <Cart /> },
       { path: 'login', element: <Login /> },
       { path: 'register', element: <Register /> },
+      { path: 'trade-in-summary', element: <TradeInSummary /> },
       {
         path: 'checkout',
         element: (

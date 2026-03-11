@@ -5,8 +5,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useLoading } from '../context/LoadingContext';
 import { formatCurrency, formatAddress } from '../lib/utils';
 import { CreditCard, Truck, ShieldCheck, CheckCircle2, Copy, MessageCircle, ExternalLink, MapPin, Phone, Plus, Edit2, X, AlertCircle } from 'lucide-react';
+import { states, citiesByState } from '../data/locations';
 
 const shippingSchema = z.object({
   fullName: z.string().min(5, 'Nome completo obrigatório'),
@@ -98,6 +100,7 @@ export function Checkout() {
 function CheckoutContent() {
   const { items, totalPrice, clearCart } = useCart();
   const { user } = useAuth();
+  const { setIsLoading } = useLoading();
   const navigate = useNavigate();
   const [isFinished, setIsFinished] = React.useState(false);
   const [orderData, setOrderData] = React.useState<CheckoutForm | null>(null);
@@ -107,10 +110,12 @@ function CheckoutContent() {
     address: string;
     city: string;
     zipCode: string;
+    state: string;
   } | null>(null);
 
-  const { register, handleSubmit, watch, setValue, trigger, formState: { errors } } = useForm<CheckoutForm>({
+  const { register, handleSubmit, watch, setValue, trigger, formState: { errors, isValid } } = useForm<CheckoutForm>({
     resolver: zodResolver(shippingSchema),
+    mode: 'onChange',
     defaultValues: {
       paymentMethod: 'pix',
       deliveryOption: 'delivery',
@@ -129,8 +134,8 @@ function CheckoutContent() {
       setValue('email', user.email);
       if (user.phone) setValue('phone', user.phone);
       if (user.address && !customAddress) {
-        setValue('address', formatAddress(user.address));
         if (typeof user.address === 'object') {
+          setValue('address', formatAddress(user.address));
           setValue('city', user.address.city);
           setValue('zipCode', user.address.zipCode);
         }
@@ -152,6 +157,7 @@ function CheckoutContent() {
       address: formData.get('address') as string,
       city: formData.get('city') as string,
       zipCode: formData.get('zipCode') as string,
+      state: formData.get('state') as string,
     };
     setCustomAddress(newAddress);
     setValue('address', newAddress.address);
@@ -159,16 +165,17 @@ function CheckoutContent() {
     setValue('zipCode', newAddress.zipCode);
     setIsAddressModalOpen(false);
     
-    // Trigger validation for address fields
     await trigger(['address', 'city', 'zipCode']);
   };
 
   const onSubmit = async (data: CheckoutForm) => {
+    setIsLoading(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1500));
     setOrderData(data);
     setIsFinished(true);
     clearCart();
+    setIsLoading(false);
   };
 
   const copyPixKey = () => {
@@ -244,17 +251,26 @@ function CheckoutContent() {
             >
               Voltar para a Home
             </button>
-            {!isPix && (
+          </div>
+          {!isPix && (
+            <div className="bg-amber-50 rounded-2xl p-6 mt-8 text-left border border-amber-100">
+              <h2 className="text-amber-900 font-bold mb-4 flex items-center gap-2">
+                <CreditCard className="h-5 w-5" /> Próximos Passos
+              </h2>
+              <p className="text-amber-800 text-sm mb-4">
+                Seu pedido foi registrado! O pagamento via cartão será finalizado através do nosso atendimento via WhatsApp para sua maior segurança.
+              </p>
+              
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-slate-600 font-bold hover:text-blue-600 transition-colors px-8 py-3"
+                className="w-full bg-green-600 text-white py-4 rounded-xl font-bold hover:bg-green-700 transition-all flex items-center justify-center gap-2 shadow-lg shadow-green-500/20"
               >
-                Dúvidas? Chame no WhatsApp <ExternalLink className="h-4 w-4" />
+                <MessageCircle className="h-6 w-6" /> Finalizar Pagamento no WhatsApp
               </a>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -477,7 +493,8 @@ function CheckoutContent() {
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20"
+            disabled={!isValid}
+            className="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Confirmar Pedido
           </button>
@@ -539,13 +556,21 @@ function CheckoutContent() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-sm font-semibold text-slate-700">Cidade</label>
-                  <input name="city" required defaultValue={customAddress?.city || 'São Paulo'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <label className="text-sm font-semibold text-slate-700">Estado</label>
+                  <select name="state" required defaultValue={customAddress?.state || 'SP'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20">
+                    {states.map(s => <option key={s.uf} value={s.uf}>{s.name}</option>)}
+                  </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="text-sm font-semibold text-slate-700">CEP</label>
-                  <input name="zipCode" required defaultValue={customAddress?.zipCode || ''} placeholder="00000-000" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20" />
+                  <label className="text-sm font-semibold text-slate-700">Cidade</label>
+                  <select name="city" required defaultValue={customAddress?.city || 'São Paulo'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20">
+                    {states.map(s => s.uf).flatMap(uf => citiesByState[uf] || []).map(city => <option key={city} value={city}>{city}</option>)}
+                  </select>
                 </div>
+              </div>
+              <div className="space-y-1">
+                <label className="text-sm font-semibold text-slate-700">CEP</label>
+                <input name="zipCode" required defaultValue={customAddress?.zipCode || ''} placeholder="00000-000" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20" />
               </div>
               <button type="submit" className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-all mt-4">
                 Salvar Endereço

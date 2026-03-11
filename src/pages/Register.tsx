@@ -5,12 +5,18 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../context/AuthContext';
 import { Smartphone, Mail, Lock, User, ArrowRight, Loader2, Phone, MapPin } from 'lucide-react';
+import { states, citiesByState } from '../data/locations';
 
 const registerSchema = z.object({
   name: z.string().min(3, 'Nome deve ter pelo menos 3 caracteres'),
   email: z.string().email('E-mail inválido'),
   phone: z.string().min(10, 'Telefone com DDD obrigatório'),
-  address: z.string().min(10, 'Endereço completo obrigatório'),
+  street: z.string().min(3, 'Rua/Avenida obrigatória'),
+  number: z.string().min(1, 'Número obrigatório'),
+  neighborhood: z.string().min(3, 'Bairro obrigatório'),
+  city: z.string().min(1, 'Cidade obrigatória'),
+  state: z.string().min(2, 'Estado obrigatório'),
+  zipCode: z.string().min(8, 'CEP inválido'),
   password: z.string().min(6, 'A senha deve ter pelo menos 6 caracteres'),
   confirmPassword: z.string().min(6, 'A confirmação deve ter pelo menos 6 caracteres'),
 }).refine((data) => data.password === data.confirmPassword, {
@@ -25,14 +31,20 @@ export function Register() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = React.useState(false);
 
-  const { register, handleSubmit, formState: { errors } } = useForm<RegisterForm>({
+  const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
+    defaultValues: {
+      state: 'SP',
+    }
   });
+
+  const selectedState = watch('state');
 
   const onSubmit = async (data: RegisterForm) => {
     setIsLoading(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
-    login(data.email, data.name, data.phone, data.address);
+    const fullAddress = `${data.street}, ${data.number}, ${data.neighborhood}, ${data.city} - ${data.state}, CEP: ${data.zipCode}`;
+    login(data.email, data.name, data.phone, fullAddress);
     setIsLoading(false);
     navigate('/');
   };
@@ -91,18 +103,38 @@ export function Register() {
             {errors.phone && <p className="text-red-500 text-xs ml-1">{errors.phone.message}</p>}
           </div>
 
-          <div className="space-y-1">
-            <label className="text-sm font-semibold text-slate-700 ml-1">Endereço Completo</label>
-            <div className="relative">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
-              <input
-                {...register('address')}
-                type="text"
-                placeholder="Rua, número, bairro, cidade"
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-              />
+          <div className="space-y-4 border-t border-slate-100 pt-4 mt-4">
+            <h3 className="font-semibold text-slate-900">Endereço</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-1 col-span-2">
+                <input {...register('street')} placeholder="Rua/Avenida" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl" />
+                {errors.street && <p className="text-red-500 text-xs">{errors.street.message}</p>}
+              </div>
+              <div className="space-y-1">
+                <input {...register('number')} placeholder="Número" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl" />
+                {errors.number && <p className="text-red-500 text-xs">{errors.number.message}</p>}
+              </div>
+              <div className="space-y-1">
+                <input {...register('neighborhood')} placeholder="Bairro" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl" />
+                {errors.neighborhood && <p className="text-red-500 text-xs">{errors.neighborhood.message}</p>}
+              </div>
+              <div className="space-y-1">
+                <select {...register('state')} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl">
+                  <option value="">Selecione o Estado</option>
+                  {states.map(s => <option key={s.uf} value={s.uf}>{s.name}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1">
+                <select {...register('city')} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl" disabled={!selectedState}>
+                  <option value="">Selecione a Cidade</option>
+                  {(citiesByState[selectedState] || []).map(city => <option key={city} value={city}>{city}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1 col-span-2">
+                <input {...register('zipCode')} placeholder="CEP" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl" />
+                {errors.zipCode && <p className="text-red-500 text-xs">{errors.zipCode.message}</p>}
+              </div>
             </div>
-            {errors.address && <p className="text-red-500 text-xs ml-1">{errors.address.message}</p>}
           </div>
 
           <div className="space-y-1">
