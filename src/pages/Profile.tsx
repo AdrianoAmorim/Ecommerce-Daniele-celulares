@@ -62,7 +62,7 @@ export function Profile() {
           {!isEditing && (
             <button
               onClick={() => setIsEditing(true)}
-              className="bg-blue-600 text-white px-6 py-2 rounded-xl font-semibold hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/20"
+              className="bg-primary text-white px-6 py-2 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20"
             >
               Editar Perfil
             </button>
@@ -73,8 +73,8 @@ export function Profile() {
           {/* Sidebar / Info Card */}
           <div className="lg:col-span-1 space-y-6">
             <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col items-center text-center">
-              <div className="h-24 w-24 bg-blue-50 rounded-full flex items-center justify-center mb-4 border-4 border-white shadow-inner">
-                <UserIcon className="h-12 w-12 text-blue-600" />
+              <div className="h-24 w-24 bg-primary/10 rounded-full flex items-center justify-center mb-4 border-4 border-white shadow-inner">
+                <UserIcon className="h-12 w-12 text-primary" />
               </div>
               <h2 className="text-xl font-bold text-slate-900">{user.name}</h2>
               <p className="text-slate-500 text-sm mb-6">{user.email}</p>
@@ -109,7 +109,7 @@ export function Profile() {
               {/* Personal Info Section */}
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
                 <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-                  <UserIcon className="h-5 w-5 text-blue-600" />
+                  <UserIcon className="h-5 w-5 text-primary" />
                   Dados Pessoais
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -121,7 +121,7 @@ export function Profile() {
                       value={formData.name}
                       onChange={handleInputChange}
                       disabled={!isEditing}
-                      className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-60 transition-all font-medium"
+                      className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-primary/20 disabled:opacity-60 transition-all font-medium"
                     />
                   </div>
                   <div className="space-y-2">
@@ -142,7 +142,7 @@ export function Profile() {
               {/* Address Section */}
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-slate-100">
                 <h3 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-                  <MapPin className="h-5 w-5 text-blue-600" />
+                  <MapPin className="h-5 w-5 text-primary" />
                   Endereço de Entrega
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
@@ -235,7 +235,7 @@ export function Profile() {
                 <div className="flex gap-4">
                   <button
                     type="submit"
-                    className="flex-1 bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-700 transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
+                    className="flex-1 bg-primary text-white py-4 rounded-2xl font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
                   >
                     <Save className="h-5 w-5" />
                     Salvar Alterações

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, HardDrive, Battery, ShieldCheck, Zap, RefreshCw } from 'lucide-react';
+import { Plus, HardDrive, Battery, ShieldCheck, Zap, ShoppingCart } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { formatCurrency, cn } from '../lib/utils';
@@ -36,12 +36,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             referrerPolicy="no-referrer"
           />
           <div className="absolute top-2 right-2 flex flex-col gap-1 items-end">
-            <span className="bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-sm uppercase">
+            <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-sm uppercase">
               {product.category}
             </span>
             <span className={cn(
               "text-[10px] font-bold px-2 py-1 rounded-lg shadow-sm",
-              product.condition === 'Novo' ? "bg-green-500 text-white" : "bg-amber-500 text-white"
+              product.condition === 'Novo' ? "bg-green-500 text-white" : "bg-teal-500 text-white"
             )}>
               {product.condition}
             </span>
@@ -54,7 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           {/* Technical Specs Grid */}
           <div className="grid grid-cols-2 gap-2 my-3">
             <div className="flex items-center gap-1.5 text-slate-600">
-              <HardDrive className="h-3.5 w-3.5 text-blue-500" />
+              <HardDrive className="h-3.5 w-3.5 text-primary" />
               <span className="text-[11px] font-medium">{product.storage}</span>
             </div>
             {product.batteryHealth !== undefined && (
@@ -65,7 +65,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )}
             {product.faceIdStatus && (
               <div className="flex items-center gap-1.5 text-slate-600">
-                <ShieldCheck className={cn("h-3.5 w-3.5", product.faceIdStatus === 'OK' ? "text-blue-500" : "text-red-500")} />
+                <ShieldCheck className={cn("h-3.5 w-3.5", product.faceIdStatus === 'OK' ? "text-primary" : "text-red-500")} />
                 <span className="text-[11px] font-medium">FaceID: {product.faceIdStatus}</span>
               </div>
             )}
@@ -84,10 +84,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <div className="flex gap-2">
               <button
                 onClick={() => setIsTradeInModalOpen(true)}
-                className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all"
-                title="Simular Troca"
+                className="p-2 rounded-xl bg-black text-white hover:bg-black/90 transition-all text-xs font-bold px-3"
               >
-                <RefreshCw className="h-5 w-5" />
+                Troca
               </button>
               <button
                 onClick={handleAddToCart}
@@ -95,13 +94,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                   "p-2 rounded-xl transition-all duration-300 flex items-center gap-2",
                   isAdded 
                     ? "bg-green-500 text-white" 
-                    : "bg-blue-600 text-white hover:bg-blue-700"
+                    : "bg-primary text-white hover:bg-primary/90"
                 )}
               >
                 {isAdded ? (
                   <span className="text-xs font-bold px-1">Adicionado!</span>
                 ) : (
-                  <Plus className="h-5 w-5" />
+                  <div className="flex items-center gap-1">
+                    <ShoppingCart className="h-4 w-4" />
+                    <Plus className="h-3 w-3" />
+                  </div>
                 )}
               </button>
             </div>

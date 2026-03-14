@@ -30,7 +30,7 @@ export function Catalog() {
           <input
             type="text"
             placeholder="Buscar produtos..."
-            className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+            className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -53,7 +53,7 @@ export function Catalog() {
                   className={cn(
                     "w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-colors",
                     selectedCategory === category
-                      ? "bg-blue-50 text-blue-600"
+                      ? "bg-primary/10 text-primary"
                       : "text-slate-600 hover:bg-slate-50"
                   )}
                 >
@@ -81,7 +81,7 @@ export function Catalog() {
               <p className="text-slate-500">Tente ajustar sua busca ou filtros para encontrar o que procura.</p>
               <button
                 onClick={() => { setSearchTerm(''); setSelectedCategory('Todas'); }}
-                className="mt-4 text-blue-600 font-semibold hover:underline"
+                className="mt-4 text-primary font-semibold hover:underline"
               >
                 Limpar todos os filtros
               </button>

@@ -12,14 +12,14 @@ export function Cart() {
   if (items.length === 0) {
     return (
       <div className="max-w-2xl mx-auto py-20 text-center">
-        <div className="bg-blue-50 h-24 w-24 rounded-full flex items-center justify-center mx-auto mb-6">
-          <ShoppingBag className="h-12 w-12 text-blue-600" />
+        <div className="bg-slate-100 h-24 w-24 rounded-full flex items-center justify-center mx-auto mb-6">
+          <ShoppingBag className="h-12 w-12 text-primary" />
         </div>
         <h1 className="text-3xl font-bold text-slate-900 mb-4">Seu carrinho está vazio</h1>
         <p className="text-slate-500 mb-8 text-lg">Parece que você ainda não adicionou nenhum produto ao seu carrinho.</p>
         <Link
           to="/catalog"
-          className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20"
+          className="inline-flex items-center gap-2 bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
         >
           Explorar Catálogo <ArrowRight className="h-5 w-5" />
         </Link>
@@ -106,7 +106,7 @@ export function Cart() {
             </div>
             <Link
               to="/checkout"
-              className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-blue-500/20"
+              className="w-full bg-primary text-white py-4 rounded-xl font-bold hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
             >
               Finalizar Compra <ArrowRight className="h-5 w-5" />
             </Link>

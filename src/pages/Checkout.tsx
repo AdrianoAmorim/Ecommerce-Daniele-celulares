@@ -77,7 +77,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { has
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="bg-blue-600 text-white px-8 py-2 rounded-xl font-bold hover:bg-blue-700 transition-all"
+            className="bg-primary text-white px-8 py-2 rounded-xl font-bold hover:bg-primary/90 transition-all"
           >
             Recarregar Página
           </button>
@@ -202,24 +202,24 @@ function CheckoutContent() {
           </p>
 
           {isPix && (
-            <div className="bg-blue-50 rounded-2xl p-6 mb-8 text-left border border-blue-100">
-              <h2 className="text-blue-900 font-bold mb-4 flex items-center gap-2">
+            <div className="bg-slate-50 rounded-2xl p-6 mb-8 text-left border border-slate-200">
+              <h2 className="text-primary font-bold mb-4 flex items-center gap-2">
                 <CreditCard className="h-5 w-5" /> Instruções para Pagamento via PIX
               </h2>
-              <p className="text-blue-800 text-sm mb-4">
+              <p className="text-slate-600 text-sm mb-4">
                 Para agilizar o envio, realize o pagamento do valor total e envie o comprovante pelo WhatsApp.
               </p>
               
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold text-blue-600 uppercase">Chave PIX (E-mail)</label>
+                  <label className="text-xs font-bold text-slate-500 uppercase">Chave PIX (E-mail)</label>
                   <div className="flex items-center gap-2 mt-1">
-                    <code className="flex-grow bg-white p-3 rounded-xl border border-blue-200 text-blue-900 font-mono text-sm">
+                    <code className="flex-grow bg-white p-3 rounded-xl border border-slate-200 text-slate-900 font-mono text-sm">
                       contato@danielecelulares.com
                     </code>
                     <button
                       onClick={copyPixKey}
-                      className="bg-blue-600 text-white p-3 rounded-xl hover:bg-blue-700 transition-colors"
+                      className="bg-slate-900 text-white p-3 rounded-xl hover:bg-slate-800 transition-colors"
                       title="Copiar Chave"
                     >
                       <Copy className="h-5 w-5" />
@@ -228,8 +228,8 @@ function CheckoutContent() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-blue-600 uppercase">Valor Total</label>
-                  <p className="text-2xl font-black text-blue-900 mt-1">{formatCurrency(totalPrice + deliveryFee)}</p>
+                  <label className="text-xs font-bold text-primary uppercase">Valor Total</label>
+                  <p className="text-2xl font-black text-slate-900 mt-1">{formatCurrency(totalPrice + deliveryFee)}</p>
                 </div>
 
                 <a
@@ -285,25 +285,25 @@ function CheckoutContent() {
           {/* Contact Info */}
           <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
             <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-              <Phone className="h-5 w-5 text-blue-600" /> Informações de Contato
+              <Phone className="h-5 w-5 text-primary" /> Informações de Contato
             </h2>
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2 space-y-1">
                   <label className="text-sm font-semibold text-slate-700">Nome Completo</label>
-                  <input {...register('fullName')} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 outline-none" />
+                  <input {...register('fullName')} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 outline-none" />
                   {errors.fullName && <p className="text-red-500 text-xs">{errors.fullName.message}</p>}
                 </div>
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-slate-700">E-mail</label>
-                  <input {...register('email')} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 outline-none" />
+                  <input {...register('email')} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 outline-none" />
                   {errors.email && <p className="text-red-500 text-xs">{errors.email.message}</p>}
                 </div>
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-slate-700">Telefone</label>
                   <div className="relative">
                     <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                    <input {...register('phone')} placeholder="(XX) XXXXX-XXXX" className="w-full pl-9 p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 outline-none" />
+                    <input {...register('phone')} placeholder="(XX) XXXXX-XXXX" className="w-full pl-9 p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 outline-none" />
                   </div>
                   {errors.phone && <p className="text-red-500 text-xs">{errors.phone.message}</p>}
                 </div>
@@ -315,7 +315,7 @@ function CheckoutContent() {
           {selectedDeliveryOption === 'delivery' && (
             <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
               <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-                <Truck className="h-5 w-5 text-blue-600" /> Endereço de Entrega
+                <Truck className="h-5 w-5 text-primary" /> Endereço de Entrega
               </h2>
               
               <div className="space-y-6">
@@ -325,10 +325,10 @@ function CheckoutContent() {
                   {/* Address Card */}
                   {user?.address && (
                     <div className="relative group">
-                      <div className={`p-4 rounded-2xl border-2 transition-all ${!customAddress ? 'border-blue-600 bg-blue-50' : 'border-slate-100'}`}>
+                      <div className={`p-4 rounded-2xl border-2 transition-all ${!customAddress ? 'border-primary bg-primary/10' : 'border-slate-100'}`}>
                         <div className="flex items-start justify-between">
                           <div className="flex gap-3">
-                            <div className={`mt-1 p-2 rounded-lg ${!customAddress ? 'bg-blue-100 text-blue-600' : 'bg-slate-100 text-slate-400'}`}>
+                            <div className={`mt-1 p-2 rounded-lg ${!customAddress ? 'bg-primary/20 text-primary' : 'bg-slate-100 text-slate-400'}`}>
                               <MapPin className="h-4 w-4" />
                             </div>
                             <div>
@@ -337,7 +337,7 @@ function CheckoutContent() {
                             </div>
                           </div>
                           {!customAddress && (
-                            <div className="bg-blue-600 text-white p-1 rounded-full">
+                            <div className="bg-primary text-white p-1 rounded-full">
                               <CheckCircle2 className="h-4 w-4" />
                             </div>
                           )}
@@ -354,7 +354,7 @@ function CheckoutContent() {
                                   }
                                 }
                               }}
-                              className="text-xs font-bold text-blue-600 hover:underline"
+                              className="text-xs font-bold text-primary hover:underline"
                             >
                               Selecionar
                             </button>
@@ -366,10 +366,10 @@ function CheckoutContent() {
 
                   {/* Custom Address Card */}
                   {customAddress && (
-                    <div className="p-4 rounded-2xl border-2 border-blue-600 bg-blue-50">
+                    <div className="p-4 rounded-2xl border-2 border-primary bg-primary/10">
                       <div className="flex items-start justify-between">
                         <div className="flex gap-3">
-                          <div className="mt-1 p-2 rounded-lg bg-blue-100 text-blue-600">
+                          <div className="mt-1 p-2 rounded-lg bg-primary/20 text-primary">
                             <Edit2 className="h-4 w-4" />
                           </div>
                           <div>
@@ -378,7 +378,7 @@ function CheckoutContent() {
                             <p className="text-slate-500 text-xs">CEP: {customAddress.zipCode}</p>
                           </div>
                         </div>
-                        <div className="bg-blue-600 text-white p-1 rounded-full">
+                        <div className="bg-primary text-white p-1 rounded-full">
                           <CheckCircle2 className="h-4 w-4" />
                         </div>
                       </div>
@@ -388,7 +388,7 @@ function CheckoutContent() {
                   <button
                     type="button"
                     onClick={() => setIsAddressModalOpen(true)}
-                    className="w-full flex items-center justify-center gap-2 p-4 border-2 border-dashed border-slate-200 rounded-2xl text-slate-500 font-bold text-sm hover:border-blue-300 hover:text-blue-600 transition-all"
+                    className="w-full flex items-center justify-center gap-2 p-4 border-2 border-dashed border-slate-200 rounded-2xl text-slate-500 font-bold text-sm hover:border-primary/50 hover:text-primary transition-all"
                   >
                     <Plus className="h-4 w-4" />
                     {customAddress ? 'Alterar outro endereço' : 'Usar outro endereço'}
@@ -406,11 +406,11 @@ function CheckoutContent() {
           {/* Delivery Options */}
           <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
             <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-              <Truck className="h-5 w-5 text-blue-600" /> Opções de Entrega
+              <Truck className="h-5 w-5 text-primary" /> Opções de Entrega
             </h2>
             <div className="space-y-4">
               {/* Delivery */} 
-              <label className={`flex items-center justify-between p-4 border-2 rounded-2xl cursor-pointer transition-all ${selectedDeliveryOption === 'delivery' ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-slate-100 hover:border-slate-200'}`}>
+              <label className={`flex items-center justify-between p-4 border-2 rounded-2xl cursor-pointer transition-all ${selectedDeliveryOption === 'delivery' ? 'border-slate-900 bg-slate-50 text-slate-900' : 'border-slate-100 hover:border-slate-200'}`}>
                 <div className="flex items-center gap-2">
                   <input {...register('deliveryOption')} type="radio" value="delivery" className="hidden" />
                   <Truck className="h-5 w-5" />
@@ -420,7 +420,7 @@ function CheckoutContent() {
               </label>
 
               {/* Pickup */}
-              <label className={`flex items-center justify-between p-4 border-2 rounded-2xl cursor-pointer transition-all ${selectedDeliveryOption === 'pickup' ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-slate-100 hover:border-slate-200'}`}>
+              <label className={`flex items-center justify-between p-4 border-2 rounded-2xl cursor-pointer transition-all ${selectedDeliveryOption === 'pickup' ? 'border-slate-900 bg-slate-50 text-slate-900' : 'border-slate-100 hover:border-slate-200'}`}>
                 <div className="flex items-center gap-2">
                   <input {...register('deliveryOption')} type="radio" value="pickup" className="hidden" />
                   <MapPin className="h-5 w-5" />
@@ -430,9 +430,14 @@ function CheckoutContent() {
               </label>
 
               {selectedDeliveryOption === 'pickup' && (
-                <div className="bg-blue-50 rounded-xl p-4 text-left border border-blue-100">
-                  <h3 className="text-blue-900 font-bold mb-2 flex items-center gap-2"><MapPin className="h-4 w-4" /> Endereço da Loja</h3>
-                  <p className="text-blue-800 text-xs">{storeAddress}</p>
+                <div className="bg-primary/10 border border-primary/20 rounded-2xl p-4 flex gap-3">
+                  <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-primary font-bold text-sm">Endereço da Loja</h4>
+                    <p className="text-slate-800 text-xs mt-1 leading-relaxed">
+                      {storeAddress}
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
@@ -441,7 +446,7 @@ function CheckoutContent() {
           {/* Payment Info */}
           <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100">
             <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-blue-600" /> Método de Pagamento
+              <CreditCard className="h-5 w-5 text-primary" /> Método de Pagamento
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[              
@@ -450,7 +455,7 @@ function CheckoutContent() {
               ].map((method) => (
                 <label
                   key={method.id}
-                  className={`flex items-center justify-center p-4 border-2 rounded-2xl cursor-pointer transition-all ${selectedPaymentMethod === method.id ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-slate-100 hover:border-slate-200'}`}
+                  className={`flex items-center justify-center p-4 border-2 rounded-2xl cursor-pointer transition-all ${selectedPaymentMethod === method.id ? 'border-slate-900 bg-slate-50 text-slate-900' : 'border-slate-100 hover:border-slate-200'}`}
                 >
                   <input
                     {...register('paymentMethod')}
@@ -464,11 +469,11 @@ function CheckoutContent() {
             </div>
 
             {selectedPaymentMethod === 'pix' && (
-              <div className="mt-6 bg-blue-50 border border-blue-100 rounded-2xl p-4 flex gap-3">
-                <ShieldCheck className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
+              <div className="mt-6 bg-primary/10 border border-primary/20 rounded-2xl p-4 flex gap-3">
+                <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-blue-900 font-bold text-sm">Como funciona o pagamento via Pix?</h4>
-                  <p className="text-blue-800 text-xs mt-1 leading-relaxed">
+                  <h4 className="text-primary font-bold text-sm">Como funciona o pagamento via Pix?</h4>
+                  <p className="text-slate-800 text-xs mt-1 leading-relaxed">
                     1. Após clicar em "Confirmar Pedido", você verá nossa chave Pix.<br />
                     2. Realize a transferência do valor total do pedido.<br />
                     3. Envie o comprovante pelo botão do WhatsApp que aparecerá.<br />
@@ -494,7 +499,7 @@ function CheckoutContent() {
           <button
             type="submit"
             disabled={!isValid}
-            className="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all shadow-xl shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-primary text-white py-4 rounded-2xl font-bold text-lg hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Confirmar Pedido
           </button>
@@ -552,27 +557,27 @@ function CheckoutContent() {
             <form onSubmit={handleSaveCustomAddress} className="p-6 space-y-4">
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-slate-700">Endereço Completo</label>
-                <input name="address" required defaultValue={customAddress?.address || ''} placeholder="Rua, número, bairro" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20" />
+                <input name="address" required defaultValue={customAddress?.address || ''} placeholder="Rua, número, bairro" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-slate-700">Estado</label>
-                  <select name="state" required defaultValue={customAddress?.state || 'SP'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20">
+                  <select name="state" required defaultValue={customAddress?.state || 'SP'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-primary/20">
                     {states.map(s => <option key={s.uf} value={s.uf}>{s.name}</option>)}
                   </select>
                 </div>
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-slate-700">Cidade</label>
-                  <select name="city" required defaultValue={customAddress?.city || 'São Paulo'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20">
+                  <select name="city" required defaultValue={customAddress?.city || 'São Paulo'} className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-primary/20">
                     {states.map(s => s.uf).flatMap(uf => citiesByState[uf] || []).map(city => <option key={city} value={city}>{city}</option>)}
                   </select>
                 </div>
               </div>
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-slate-700">CEP</label>
-                <input name="zipCode" required defaultValue={customAddress?.zipCode || ''} placeholder="00000-000" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500/20" />
+                <input name="zipCode" required defaultValue={customAddress?.zipCode || ''} placeholder="00000-000" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-primary/20" />
               </div>
-              <button type="submit" className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-all mt-4">
+              <button type="submit" className="w-full bg-primary text-white py-4 rounded-xl font-bold hover:bg-primary/90 transition-all mt-4">
                 Salvar Endereço
               </button>
             </form>

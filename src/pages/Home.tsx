@@ -59,8 +59,8 @@ export function Home() {
           { icon: Smartphone, title: 'Peças Originais', desc: 'As melhores marcas do mercado' },
         ].map((feature, i) => (
           <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
-            <div className="bg-blue-50 p-3 rounded-xl mb-4">
-              <feature.icon className="h-8 w-8 text-blue-600" />
+            <div className="bg-primary/10 p-3 rounded-xl mb-4">
+              <feature.icon className="h-8 w-8 text-primary/70" />
             </div>
             <h3 className="font-bold text-slate-900 mb-2">{feature.title}</h3>
             <p className="text-sm text-slate-500">{feature.desc}</p>
@@ -75,7 +75,7 @@ export function Home() {
             <h2 className="text-3xl font-bold text-slate-900">Destaques da Semana</h2>
             <p className="text-slate-500">Os aparelhos mais procurados pelos nossos clientes</p>
           </div>
-          <Link to="/catalog" className="text-blue-600 font-semibold hover:underline flex items-center gap-1">
+          <Link to="/catalog" className="text-teal-700 font-semibold hover:underline flex items-center gap-1">
             Ver tudo <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -54,7 +54,7 @@ export const TradeInModal: React.FC<TradeInModalProps> = ({ product, onClose }) 
               <button 
                 key={defect}
                 onClick={() => toggleDefect(defect)}
-                className={`w-full text-left p-3 rounded-xl border ${defects.includes(defect) ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}
+                className={`w-full text-left p-3 rounded-xl border ${defects.includes(defect) ? 'bg-primary/10 border-primary/20 text-primary' : 'bg-slate-50 border-slate-200 text-slate-600'}`}
               >
                 {defect}
               </button>
@@ -64,7 +64,7 @@ export const TradeInModal: React.FC<TradeInModalProps> = ({ product, onClose }) 
           <button 
             onClick={handleSimulate}
             disabled={!model}
-            className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-all disabled:opacity-50"
+            className="w-full bg-primary text-white py-4 rounded-xl font-bold hover:bg-primary/90 transition-all disabled:opacity-50"
           >
             Simular Troca
           </button>

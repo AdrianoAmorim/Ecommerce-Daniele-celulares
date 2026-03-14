@@ -25,7 +25,7 @@ export function TradeInSummary() {
             <h3 className="font-bold text-slate-900 mb-2">Produto Desejado</h3>
             <img src={product.image} alt={product.name} className="w-full h-32 object-cover rounded-xl mb-2" />
             <p className="font-bold text-lg">{product.name}</p>
-            <p className="text-blue-600 font-bold">{formatCurrency(product.price)}</p>
+            <p className="text-primary font-bold">{formatCurrency(product.price)}</p>
           </div>
           
           <div className="bg-slate-50 p-4 rounded-2xl">
@@ -37,11 +37,11 @@ export function TradeInSummary() {
           </div>
         </div>
 
-        <div className="bg-blue-50 p-6 rounded-2xl mb-8">
-          <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
+        <div className="bg-primary/10 p-6 rounded-2xl mb-8">
+          <h3 className="font-bold text-primary mb-2 flex items-center gap-2">
             <AlertCircle className="h-5 w-5" /> Como funciona a avaliação
           </h3>
-          <p className="text-blue-800 text-sm">
+          <p className="text-slate-800 text-sm">
             Nossa equipe avaliará as informações do seu aparelho e entrará em contato via WhatsApp para confirmar os detalhes e passar o valor da avaliação.
           </p>
         </div>
