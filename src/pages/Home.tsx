@@ -87,20 +87,82 @@ export function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-slate-900 rounded-3xl p-8 md:p-16 text-center text-white relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-500 rounded-full blur-[120px]" />
-          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-amber-500 rounded-full blur-[120px]" />
+      {/* Creative Promo Section */}
+      <section className="relative bg-slate-950 rounded-[2.5rem] overflow-hidden p-8 md:p-16">
+        {/* Background Effects */}
+        <div className="absolute top-0 right-0 w-1/2 h-full opacity-20 pointer-events-none">
+          <div className="absolute top-[-20%] right-[-20%] w-[80%] h-[80%] bg-primary rounded-full blur-[120px]" />
         </div>
-        <div className="relative z-10 max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Quer vender seu aparelho?</h2>
-          <p className="text-slate-400 text-lg mb-8">
-            Pegamos seu celular usado como parte do pagamento na compra de um novo. Avaliação justa e na hora!
-          </p>
-          <button className="bg-white text-slate-900 px-8 py-3 rounded-xl font-bold hover:bg-slate-100 transition-colors">
-            Solicitar Avaliação
-          </button>
+        
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
+                Premium Selection
+              </span>
+              <h2 className="text-4xl md:text-6xl font-black text-white leading-[0.9] tracking-tight mb-6">
+                MAIS QUE UMA LOJA, <br />
+                <span className="text-primary">UM ESTILO DE VIDA.</span>
+              </h2>
+              <p className="text-slate-400 text-lg leading-relaxed max-w-md">
+                Na D Imports, não apenas vendemos tecnologia. Entregamos a ferramenta que conecta você ao mundo, com a exclusividade e o suporte que você merece.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-2 gap-6">
+              {[
+                { label: 'Clientes Satisfeitos', value: '5k+' },
+                { label: 'Anos de Mercado', value: '8+' },
+              ].map((stat, i) => (
+                <div key={i} className="border-l border-slate-800 pl-4">
+                  <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                  <div className="text-xs text-slate-500 uppercase tracking-wider">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Link
+                to="/catalog"
+                className="inline-flex items-center justify-center bg-white text-black px-10 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-500 group"
+              >
+                Explorar Coleção 
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
+          </div>
+
+          <div className="relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              viewport={{ once: true }}
+              className="relative z-20"
+            >
+              <img
+                src="https://picsum.photos/seed/iphone-premium/800/1000"
+                alt="Premium Smartphone"
+                className="rounded-3xl shadow-2xl border border-white/10"
+                referrerPolicy="no-referrer"
+              />
+              {/* Floating Badge */}
+              <div className="absolute -bottom-6 -left-6 bg-primary p-6 rounded-3xl shadow-2xl rotate-3 hidden md:block">
+                <ShieldCheck className="h-10 w-10 text-white mb-2" />
+                <div className="text-white font-bold text-lg leading-tight">Garantia <br/> Total D Imports</div>
+              </div>
+            </motion.div>
+            
+            {/* Decorative circles */}
+            <div className="absolute -top-10 -right-10 w-32 h-32 border border-primary/30 rounded-full animate-pulse" />
+            <div className="absolute top-20 -right-20 w-64 h-64 border border-white/5 rounded-full" />
+          </div>
         </div>
       </section>
     </div>

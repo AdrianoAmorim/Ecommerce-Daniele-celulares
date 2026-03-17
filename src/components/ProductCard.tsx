@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, HardDrive, Battery, ShieldCheck, Zap, ShoppingCart } from 'lucide-react';
+import { Plus, HardDrive, Battery, ShieldCheck, Zap, ShoppingCart, RefreshCw } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { formatCurrency, cn } from '../lib/utils';
@@ -84,8 +84,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <div className="flex gap-2">
               <button
                 onClick={() => setIsTradeInModalOpen(true)}
-                className="p-2 rounded-xl bg-black text-white hover:bg-black/90 transition-all text-xs font-bold px-3"
+                className="p-2 rounded-xl bg-black text-white hover:bg-black/90 transition-all text-xs font-bold px-3 flex items-center gap-1.5"
               >
+                <RefreshCw className="h-3.5 w-3.5" />
                 Troca
               </button>
               <button
