@@ -48,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
         </div>
 
-        <div className="p-4 flex flex-col flex-grow">
+        <div className="p-4 flex flex-col grow">
           <h3 className="text-slate-900 font-bold mb-1 line-clamp-1">{product.name}</h3>
           
           {/* Technical Specs Grid */}
@@ -75,7 +75,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </div>
           </div>
 
-          <p className="text-slate-500 text-xs mb-4 line-clamp-2 flex-grow italic">
+          <p className="text-slate-500 text-xs mb-4 line-clamp-2 grow italic">
             {product.description}
           </p>
           

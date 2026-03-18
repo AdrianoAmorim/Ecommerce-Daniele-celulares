@@ -1,11 +1,12 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { User } from '../types';
+import { api } from '../services/api';
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (email: string, name?: string, phone?: string, address?: User['address']) => void;
-  updateProfile: (data: Partial<Omit<User, 'id' | 'email' | 'role'>>) => void;
+  login: (token: string, user: User) => void;
+  updateProfile: (data: Partial<Omit<User, 'id' | 'email' | 'role'>>) => Promise<void>;
   logout: () => void;
 }
 
@@ -17,35 +18,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return savedUser ? JSON.parse(savedUser) : null;
   });
 
-  const login = (email: string, name?: string, phone?: string, address?: User['address']) => {
-    const newUser: User = {
-      id: Math.random().toString(36).substr(2, 9),
-      name: name || email.split('@')[0],
-      email,
-      phone,
-      address,
-      role: 'customer',
-    };
-    setUser(newUser);
-    localStorage.setItem('daniele-user', JSON.stringify(newUser));
+  const login = (token: string, userData: User) => {
+    localStorage.setItem('daniele-token', token);
+    localStorage.setItem('daniele-user', JSON.stringify(userData));
+    setUser(userData);
   };
 
-  const updateProfile = (data: Partial<Omit<User, 'id' | 'email' | 'role'>>) => {
-    if (!user) return;
-    const updatedUser = { ...user, ...data };
-    setUser(updatedUser);
-    localStorage.setItem('daniele-user', JSON.stringify(updatedUser));
+  const updateProfile = async (data: Partial<Omit<User, 'id' | 'email' | 'role'>>) => {
+    const updated = await api.put<User>('/api/users/me', data);
+    localStorage.setItem('daniele-user', JSON.stringify(updated));
+    setUser(updated);
   };
 
   const logout = () => {
-    setUser(null);
+    localStorage.removeItem('daniele-token');
     localStorage.removeItem('daniele-user');
+    setUser(null);
   };
 
-  const isAuthenticated = !!user;
-
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, login, updateProfile, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, updateProfile, logout }}>
       {children}
     </AuthContext.Provider>
   );

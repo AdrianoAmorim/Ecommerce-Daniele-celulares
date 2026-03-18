@@ -4,7 +4,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../context/AuthContext';
-import { Smartphone, Mail, Lock, User, ArrowRight, Loader2, Phone, MapPin } from 'lucide-react';
+import { api } from '../services/api';
+import { User } from '../types';
+import { Smartphone, Mail, Lock, User as UserIcon, ArrowRight, Loader2, Phone } from 'lucide-react';
 import { states, citiesByState } from '../data/locations';
 
 const registerSchema = z.object({
@@ -30,23 +32,40 @@ export function Register() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
   const { register, handleSubmit, watch, formState: { errors } } = useForm<RegisterForm>({
     resolver: zodResolver(registerSchema),
-    defaultValues: {
-      state: 'SP',
-    }
+    defaultValues: { state: 'SP' }
   });
 
   const selectedState = watch('state');
 
   const onSubmit = async (data: RegisterForm) => {
     setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    const fullAddress = `${data.street}, ${data.number}, ${data.neighborhood}, ${data.city} - ${data.state}, CEP: ${data.zipCode}`;
-    login(data.email, data.name, data.phone, fullAddress);
-    setIsLoading(false);
-    navigate('/');
+    setError(null);
+    try {
+      const res = await api.post<{ token: string; user: User }>('/api/auth/customer/register', {
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        password: data.password,
+        address: {
+          street: data.street,
+          number: data.number,
+          neighborhood: data.neighborhood,
+          city: data.city,
+          state: data.state,
+          zipCode: data.zipCode,
+        },
+      });
+      login(res.token, res.user);
+      navigate('/');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao criar conta');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -64,7 +83,7 @@ export function Register() {
           <div className="space-y-1">
             <label className="text-sm font-semibold text-slate-700 ml-1">Nome Completo</label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+              <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
               <input
                 {...register('name')}
                 type="text"
@@ -164,6 +183,10 @@ export function Register() {
             </div>
             {errors.confirmPassword && <p className="text-red-500 text-xs ml-1">{errors.confirmPassword.message}</p>}
           </div>
+
+          {error && (
+            <p className="text-red-500 text-sm text-center bg-red-50 p-3 rounded-xl">{error}</p>
+          )}
 
           <button
             type="submit"

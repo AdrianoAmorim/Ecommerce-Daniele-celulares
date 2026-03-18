@@ -6,6 +6,7 @@ import * as z from 'zod';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useLoading } from '../context/LoadingContext';
+import { api } from '../services/api';
 import { formatCurrency, formatAddress } from '../lib/utils';
 import { CreditCard, Truck, ShieldCheck, CheckCircle2, Copy, MessageCircle, ExternalLink, MapPin, Phone, Plus, Edit2, X, AlertCircle } from 'lucide-react';
 import { states, citiesByState } from '../data/locations';
@@ -170,12 +171,20 @@ function CheckoutContent() {
 
   const onSubmit = async (data: CheckoutForm) => {
     setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setOrderData(data);
-    setIsFinished(true);
-    clearCart();
-    setIsLoading(false);
+    try {
+      await api.post('/api/orders', {
+        items: items.map(i => ({ productId: i.id, quantity: i.quantity })),
+        deliveryOption: data.deliveryOption,
+        paymentMethod: data.paymentMethod,
+      });
+      setOrderData(data);
+      setIsFinished(true);
+      clearCart();
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Erro ao criar pedido');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const copyPixKey = () => {

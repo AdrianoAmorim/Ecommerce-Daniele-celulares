@@ -1,12 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Smartphone, ShieldCheck, Truck, Clock, ArrowRight } from 'lucide-react';
-import { MOCK_PRODUCTS } from '../constants';
+import { api } from '../services/api';
+import { Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { motion } from 'motion/react';
 
 export function Home() {
-  const featuredProducts = MOCK_PRODUCTS.filter(p => p.active).slice(0, 4);
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    api.get<{ data: Product[] }>('/api/products?limit=4')
+      .then(res => setFeaturedProducts(res.data))
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="space-y-16">

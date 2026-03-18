@@ -4,6 +4,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../services/api';
+import { User } from '../types';
 import { Smartphone, Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 
 const loginSchema = z.object({
@@ -17,6 +19,7 @@ export function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
   const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -24,11 +27,19 @@ export function Login() {
 
   const onSubmit = async (data: LoginForm) => {
     setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    login(data.email);
-    setIsLoading(false);
-    navigate('/');
+    setError(null);
+    try {
+      const res = await api.post<{ token: string; user: User }>('/api/auth/customer/login', {
+        email: data.email,
+        password: data.password,
+      });
+      login(res.token, res.user);
+      navigate('/');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro ao entrar');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -70,6 +81,10 @@ export function Login() {
             </div>
             {errors.password && <p className="text-red-500 text-xs ml-1">{errors.password.message}</p>}
           </div>
+
+          {error && (
+            <p className="text-red-500 text-sm text-center bg-red-50 p-3 rounded-xl">{error}</p>
+          )}
 
           <button
             type="submit"
